@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juliette Pallacán Alvarado — Actividades extracurriculares</title>
+  <meta name="description" content="Portafolio de actividades extracurriculares de Juliette Pallacán Alvarado: liderazgo estudiantil, compromiso social, deporte y arte.">
+  <meta property="og:title" content="Juliette Pallacán Alvarado — Actividades extracurriculares">
+  <meta property="og:description" content="Liderazgo estudiantil, compromiso social, deporte y arte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --ink: #18202c;
+      --muted: #5a6474;
+      --line: #e3e7ed;
+      --accent: #1f4e79;       /* azul institucional sobrio */
+      --accent-soft: #e8eff6;
+      --radius: 12px;
+      --max: 1000px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.65; font-size: 17px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--accent); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .serif { font-family: "Source Serif 4", Georgia, serif; }
+
+    /* ---------- Encabezado ---------- */
+    header.hero { background: var(--surface); border-bottom: 1px solid var(--line); padding: 64px 0 44px; }
+    .hero-grid { display: grid; grid-template-columns: 140px 1fr; gap: 36px; align-items: center; }
+    .avatar {
+      position: relative; width: 140px; height: 140px; border-radius: 50%;
+      background: var(--accent-soft); overflow: hidden;
+      display: grid; place-items: center; color: var(--accent);
+      font-family: "Source Serif 4", serif; font-size: 44px; font-weight: 600;
+      border: 4px solid var(--surface); box-shadow: 0 0 0 1px var(--line);
+    }
+    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+    h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; margin: 8px 0 6px; letter-spacing: -.01em; }
+    .subtitle { font-size: 18px; color: var(--ink); font-weight: 500; margin-bottom: 14px; }
+    .intro { color: var(--muted); max-width: 660px; }
+    .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 500;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary:hover { opacity: .92; }
+
+    /* ---------- Índice fijo ---------- */
+    nav.toc { position: sticky; top: 0; z-index: 10; background: rgba(247,248,250,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    nav.toc ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+    nav.toc a { display: block; white-space: nowrap; padding: 6px 12px; border-radius: 6px; font-size: 14px; color: var(--muted); text-decoration: none; }
+    nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+
+    /* ---------- Bloques temáticos ---------- */
+    main { padding: 8px 0 64px; }
+    .group-title {
+      display: flex; align-items: center; gap: 14px; margin: 56px 0 4px;
+      font-family: "Inter", system-ui, sans-serif; line-height: 1.4;
+      font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); font-weight: 600;
+    }
+    .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    .activity {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 32px; margin-top: 18px; scroll-margin-top: 70px;
+    }
+    .head { display: flex; gap: 16px; align-items: baseline; }
+    .num { font-family: "Source Serif 4", serif; color: var(--accent); font-size: 15px; font-weight: 600; }
+    h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 22px; font-size: 15px; color: var(--muted); }
+    .meta span strong { color: var(--ink); font-weight: 600; }
+    .body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; }
+    .body p + p { margin-top: 12px; }
+    .highlights { margin-top: 18px; padding: 16px 18px; background: var(--accent-soft); border-radius: 10px; }
+    .highlights h3 { font-size: 12.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 6px; }
+    .highlights ul { padding-left: 18px; }
+    .highlights li + li { margin-top: 4px; }
+    .docs { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+    .gallery figure { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #eceff3; cursor: zoom-in; }
+    .gallery figure:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+    .gallery img.top { object-position: center 20%; }
+    .gallery img.low { object-position: center 65%; }
+    .gallery figure:only-child { aspect-ratio: 4 / 3; }
+    .body.single { grid-template-columns: 1fr; max-width: 720px; }
+    .gallery img { position: relative; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+    .gallery figure:hover img { transform: scale(1.03); }
+
+    /* ---------- Visor de fotos ---------- */
+    .lightbox { position: fixed; inset: 0; background: rgba(12,16,22,.93); display: none; place-items: center; z-index: 50; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-height: 86vh; max-width: 92vw; border-radius: 6px; }
+    .lightbox p { color: #d6dbe2; text-align: center; margin-top: 10px; font-size: 15px; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      header.hero { padding: 40px 0 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      .avatar { width: 104px; height: 104px; font-size: 34px; }
+      .body { grid-template-columns: 1fr; gap: 22px; }
+      .activity { padding: 22px; }
+    }
+    @media print {
+      nav.toc, .lightbox, .links { display: none !important; }
+      body { background: #fff; }
+      .activity { break-inside: avoid; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ENCABEZADO ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="avatar">
+          <span aria-hidden="true">JP</span>
+          <!-- Foto de perfil: img/perfil.webp (si no existe, se ven las iniciales) -->
+          <img src="img/perfil.webp" alt="Juliette Pallacán Alvarado" onerror="this.remove()">
+        </div>
+        <div>
+          <p class="eyebrow">Portafolio de actividades extracurriculares</p>
+          <h1>Juliette Pallacán Alvarado</h1>
+          <p class="subtitle">Ingeniera Civil Biomédica · Universidad de Santiago de Chile</p>
+          <p class="intro">
+            Registro de las actividades extracurriculares realizadas entre 2013 y 2024 en deporte,
+            participación estudiantil, arte y voluntariado. La trayectoria académica y profesional
+            se encuentra disponible en LinkedIn.
+          </p>
+          <div class="links">
+            <a class="btn primary" href="https://www.linkedin.com/in/juliette-pallac%C3%A1n-alvarado/" target="_blank" rel="noopener">Ver perfil en LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ÍNDICE ================= -->
+  <nav class="toc" aria-label="Actividades">
+    <ul class="wrap">
+      <li><a href="#seleccion">Selección de Básquetbol</a></li>
+      <li><a href="#basquetbol-formativo">Básquetbol formativo</a></li>
+      <li><a href="#soceib">SOCEIB</a></li>
+      <li><a href="#centro-estudiantes">Centro de Estudiantes</a></li>
+      <li><a href="#acuarela">Taller de Acuarela</a></li>
+      <li><a href="#voluntariado">Voluntariado</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ===================================================== -->
+    <h2 class="group-title">Deporte</h2>
+
+    <!-- ===== 01 · SELECCIÓN UNIVERSITARIA ===== -->
+    <section class="activity" id="seleccion">
+      <div class="head"><span class="num">01</span><h2>Selección de Básquetbol</h2></div>
+      <div class="meta">
+        <span>Universidad de Santiago de Chile</span>
+        <span><strong>Periodo:</strong> 2021 – 2024</span>
+        <span><strong>Rol:</strong> Seleccionada</span>
+      </div>
+      <div class="body">
+        <div>
+          <p>Integrante de la Selección de Básquetbol de la Universidad de Santiago de Chile entre 2021 y 2024, en paralelo a la carrera de Ingeniería Civil Biomédica.</p>
+          <div class="highlights">
+            <h3>Detalle</h3>
+            <ul>
+              <li>Cuatro temporadas como seleccionada universitaria (2021–2024)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/seleccion-1.webp" alt="Selección de Básquetbol USACH" loading="lazy"></figure>
+          <figure><img src="img/seleccion-2.webp" alt="Selección de Básquetbol USACH" loading="lazy"></figure>
+          <figure><img src="img/seleccion-3.webp" alt="Selección de Básquetbol USACH" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 · BÁSQUETBOL FORMATIVO ===== -->
+    <section class="activity" id="basquetbol-formativo">
+      <div class="head"><span class="num">02</span><h2>Básquetbol formativo</h2></div>
+      <div class="meta">
+        <span>Clubes y colegio · Antofagasta y Región de Valparaíso</span>
+        <span><strong>Periodo:</strong> 2013 – 2019</span>
+        <span><strong>Rol:</strong> Jugadora</span>
+      </div>
+      <div class="body">
+        <div>
+          <p>Jugadora de básquetbol en clubes entre 2013 y 2019, en Antofagasta y Valparaíso. En paralelo, durante la enseñanza media, integrante del equipo de básquetbol de su colegio.</p>
+          <div class="highlights">
+            <h3>Trayectoria</h3>
+            <ul>
+              <li><strong>2013 – 2015:</strong> Club Social y Deportivo CEXAEC, Antofagasta</li>
+              <li><strong>2016 – 2019:</strong> Club New Crusaders, Valparaíso</li>
+              <li><strong>Enseñanza media:</strong> equipo del Colegio Marista Champagnat, Villa Alemana</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/formativo-1.webp" alt="Partido con el Club Social y Deportivo CEXAEC, Antofagasta" loading="lazy"></figure>
+          <figure><img src="img/formativo-2.webp" alt="Diario La Estrella, 13 de enero de 2017 — Copa Castro" class="top" loading="lazy"></figure>
+          <figure><img src="img/formativo-3.webp" alt="Equipo del Club New Crusaders, Valparaíso" loading="lazy"></figure>
+          <figure><img src="img/formativo-4.webp" alt="Club New Crusaders, Valparaíso" class="top" loading="lazy"></figure>
+          <figure><img src="img/formativo-5.webp" alt="Equipo de básquetbol del Colegio Marista Champagnat, Villa Alemana" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <h2 class="group-title">Liderazgo y participación estudiantil</h2>
+
+    <!-- ===== 03 · SOCEIB ===== -->
+    <section class="activity" id="soceib">
+      <div class="head"><span class="num">03</span><h2>Sociedad Científica de Estudiantes de Ingeniería Biomédica</h2></div>
+      <div class="meta">
+        <span><strong>SOCEIB</strong> · Universidad de Santiago de Chile</span>
+        <span><strong>Periodo:</strong> 2020 – 2023</span>
+        <span><strong>Rol:</strong> Integrante fundadora</span>
+      </div>
+      <div class="body single">
+        <div>
+          <p>Integrante de la Sociedad Científica de Estudiantes de Ingeniería Biomédica de la Universidad de Santiago de Chile (SOCEIB) entre 2020 y 2023.</p>
+          <div class="highlights">
+            <h3>Funciones</h3>
+            <ul>
+              <li>Participación en la creación de la sociedad y en la redacción de sus estatutos</li>
+              <li>Apoyo en las actividades organizadas por la sociedad</li>
+              <li>Ayudante en la toma de muestras de una investigación</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04 · CENTRO DE ALUMNOS ===== -->
+    <section class="activity" id="centro-estudiantes">
+      <div class="head"><span class="num">04</span><h2>Centro de Estudiantes</h2></div>
+      <div class="meta">
+        <span>Colegio Marista Champagnat, Villa Alemana</span>
+        <span><strong>Periodo:</strong> 2018 – 2019 · 3.º y 4.º medio</span>
+        <span><strong>Cargo:</strong> Tesorera</span>
+      </div>
+      <div class="body">
+        <div>
+          <p>Tesorera del Centro de Estudiantes del Colegio Marista Champagnat de Villa Alemana durante tercero y cuarto medio (2018–2019).</p>
+          <div class="highlights">
+            <h3>Funciones</h3>
+            <ul>
+              <li>Administración de los recursos del Centro de Estudiantes</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/centro-estudiantes-1.webp" alt="Centro de Estudiantes, Colegio Marista Champagnat" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <h2 class="group-title">Arte</h2>
+
+    <!-- ===== 05 · ACUARELA ===== -->
+    <section class="activity" id="acuarela">
+      <div class="head"><span class="num">05</span><h2>Taller de Acuarela</h2></div>
+      <div class="meta">
+        <span>Universidad de Santiago de Chile</span>
+        <span><strong>Periodo:</strong> 2.º semestre 2024</span>
+        <span><strong>Contexto:</strong> cursado en cuarto año de carrera</span>
+      </div>
+      <div class="body">
+        <div>
+          <p>Taller de acuarela cursado en la Universidad de Santiago de Chile durante el segundo semestre de 2024, en el cuarto año de Ingeniería Civil Biomédica.</p>
+          <div class="highlights">
+            <h3>Trabajos</h3>
+            <ul>
+              <li>Obras realizadas en el taller (ver galería)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/acuarela-1.webp" alt="Acuarelas realizadas en el taller" loading="lazy"></figure>
+          <figure><img src="img/acuarela-2.webp" alt="Acuarela realizada en el taller" loading="lazy"></figure>
+          <figure><img src="img/acuarela-3.webp" alt="Acuarela realizada en el taller" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <h2 class="group-title">Compromiso social</h2>
+
+    <!-- ===== 06 · VOLUNTARIADO ===== -->
+    <section class="activity" id="voluntariado">
+      <div class="head"><span class="num">06</span><h2>Voluntariado en colonias</h2></div>
+      <div class="meta">
+        <span>Fundación Gesta</span>
+        <span><strong>Periodo:</strong> enero 2017 – enero 2020</span>
+        <span><strong>Rol:</strong> Voluntaria</span>
+      </div>
+      <div class="body">
+        <div>
+          <p>Voluntaria en las colonias de Fundación Gesta entre enero de 2017 y enero de 2020. La fundación trabaja en la promoción de los derechos de niños y niñas en territorios excluidos.</p>
+          <div class="highlights">
+            <h3>Funciones</h3>
+            <ul>
+              <li>Promoción de los derechos de niños y niñas</li>
+              <li>Incidencia comunal con población infantil en situación de vulnerabilidad</li>
+            </ul>
+          </div>
+          <div class="docs">
+            <a class="btn" href="https://www.fundaciongesta.cl/" target="_blank" rel="noopener">Sitio de Fundación Gesta ↗</a>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/voluntariado-1.webp" alt="Equipo de voluntarias y voluntarios, Fundación Gesta" loading="lazy"></figure>
+          <figure><img src="img/voluntariado-2.webp" alt="Voluntariado en colonias, Fundación Gesta" class="top" loading="lazy"></figure>
+          <figure><img src="img/voluntariado-3.webp" alt="Voluntariado en colonias, Fundación Gesta" class="top" loading="lazy"></figure>
+          <figure><img src="img/voluntariado-4.webp" alt="Voluntariado en colonias, Fundación Gesta" class="low" loading="lazy"></figure>
+          <figure><img src="img/voluntariado-5.webp" alt="Voluntariado en colonias, Fundación Gesta" class="low" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Juliette Pallacán Alvarado · Portafolio de actividades extracurriculares</div>
+  </footer>
+
+  <!-- Visor de fotos ampliadas -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <div><img id="lb-img" alt=""><p id="lb-cap"></p></div>
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+    document.querySelectorAll('.gallery figure').forEach(fig => {
+      fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        if (!img) return;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbCap.textContent = img.alt.startsWith('[') ? '' : img.alt;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  </script>
+</body>
+</html>
